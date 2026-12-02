@@ -1,0 +1,41 @@
+---
+import { uiCopy, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  altHref: string;
+}
+
+const { lang, altHref } = Astro.props;
+const copy = uiCopy[lang];
+---
+<footer class="site-footer">
+  <span>{copy.footer.note}</span>
+  <div class="footer-links">
+    <a href="https://github.com/nehirsarikaya05">GitHub</a>
+    <a href={altHref} lang={lang === 'tr' ? 'en' : 'tr'} hreflang={lang === 'tr' ? 'en' : 'tr'}>
+      {copy.footer.altLabel}
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--rule-strong);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-text);
+    font-size: 0.9375rem;
+    color: var(--fg-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+</style>

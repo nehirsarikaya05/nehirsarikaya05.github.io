@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectDetailView from '../../../components/ProjectDetailView.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => data.locale === 'tr' && data.hasDetail);
+  return projects.map((project) => ({
+    params: { slug: project.data.slugKey },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+<ProjectDetailView lang="tr" project={project} />

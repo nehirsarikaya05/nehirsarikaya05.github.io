@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/tokens.css';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getAltHref, type Locale } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  activeNav?: 'index' | 'projects' | 'writing' | 'about';
+  altPath?: string;
+}
+
+const {
+  title,
+  description,
+  lang,
+  activeNav = 'index',
+  altPath,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://nehirsarikaya05.github.io');
+const currentPath = Astro.url.pathname;
+const enPath = lang === 'en' ? currentPath : (altPath ?? getAltHref(currentPath, 'tr'));
+const trPath = lang === 'tr' ? currentPath : (altPath ?? getAltHref(currentPath, 'en'));
+
+const canonicalUrl = new URL(currentPath, site).toString();
+const enUrl = new URL(enPath, site).toString();
+const trUrl = new URL(trPath, site).toString();
+---
+<!DOCTYPE html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="tr" href={trUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'tr' ? 'en_US' : 'tr_TR'} />
+    <meta name="twitter:card" content="summary" />
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+    <div class="container" id="top">
+      <SiteHeader lang={lang} activeNav={activeNav} altHref={lang === 'en' ? trPath : enPath} />
+      <main id="main">
+        <slot />
+      </main>
+      <SiteFooter lang={lang} altHref={lang === 'en' ? trPath : enPath} />
+    </div>
+
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        var root = document.documentElement;
+        function syncLabel() {
+          var isDark = root.getAttribute('data-theme') === 'dark';
+          var lang = root.getAttribute('lang') === 'tr' ? 'tr' : 'en';
+          btn.textContent = lang === 'tr'
+            ? (isDark ? 'Açık' : 'Koyu')
+            : (isDark ? 'Light' : 'Dark');
+          btn.setAttribute('aria-pressed', String(isDark));
+        }
+        syncLabel();
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          syncLabel();
+        });
+      })();
+    </script>
+  </body>
+</html>

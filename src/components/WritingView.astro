@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const notes = await getCollection('writing', ({ data }) => data.locale === lang && data.published);
+
+const copy = lang === 'tr'
+  ? {
+      title: 'Yazılar — Nehir Sarıkaya',
+      desc: 'Teknik notlar, hata analizleri ve mühendislik yazıları.',
+      kicker: '02 / Teknik Notlar',
+      heading: 'Yazılar',
+      intro: 'Kısa teknik notlar ve mimari karar kayıtları. [TODO: Markdown içerikleri src/content/writing/tr/ altına eklenecek.]',
+    }
+  : {
+      title: 'Writing — Nehir Sarıkaya',
+      desc: 'Technical notes, debugging postmortems, and engineering logs.',
+      kicker: '02 / Technical Notes',
+      heading: 'Writing',
+      intro: 'Concise engineering notes and architecture postmortems. [TODO: Add Markdown posts under src/content/writing/en/.]',
+    };
+---
+<BaseLayout title={copy.title} description={copy.desc} lang={lang} activeNav="writing">
+  <section class="page-head">
+    <span class="label">{copy.kicker}</span>
+    <h1>{copy.heading}</h1>
+    <p class="prose">{copy.intro}</p>
+  </section>
+
+  <section class="notes-list" aria-label={copy.heading}>
+    {notes.map((note) => (
+      <article class="note-item">
+        <span class="meta note-date"><span class="todo">{note.data.date}</span></span>
+        <div class="note-body">
+          <h2><span class="todo">{note.data.title}</span></h2>
+          <p class="prose"><span class="todo">{note.data.summary}</span></p>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: 2.5rem 0 2rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .page-head h1 {
+    margin: 0.45rem 0 0.75rem;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--fg-muted);
+  }
+
+  .note-item {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .note-date {
+    grid-column: span 3;
+  }
+
+  .note-body {
+    grid-column: span 9;
+  }
+
+  .note-body h2 {
+    margin: 0 0 0.45rem;
+  }
+
+  .note-body p {
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .note-date,
+    .note-body {
+      grid-column: span 12;
+    }
+  }
+</style>

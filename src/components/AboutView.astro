@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+
+const copy = lang === 'tr'
+  ? {
+      title: 'Hakkımda & Özgeçmiş — Nehir Sarıkaya',
+      desc: 'Nehir Sarıkaya hakkında, eğitim bilgileri, odak alanları ve özgeçmiş bağlantısı.',
+      kicker: '03 / Hakkımda',
+      heading: 'Hakkımda',
+      bioLabel: 'Özet',
+      bioTodo: '[TODO: Eğitim durumu, bölüm, odaklandığım teknik alanlar ve şu an ne üzerinde çalıştığıma dair 2–3 dürüst cümle.]',
+      eduLabel: 'Eğitim',
+      eduTodo: '[TODO: Üniversite · Bölüm · Beklenen Mezuniyet Yılı]',
+      focusLabel: 'Teknik Odak',
+      focusTodo: '[TODO: Diller, sistemler, gömülü / yazılım alanları]',
+      cvLabel: 'Özgeçmiş (CV)',
+      cvTodo: '[TODO: public/cv.pdf dosyası eklendiğinde doğrudan indirme bağlantısı buraya bağlanacak.]',
+      contactLabel: 'İletişim',
+      contactTodo: '[TODO: E-posta, GitHub ve LinkedIn bağlantıları]',
+    }
+  : {
+      title: 'About & CV — Nehir Sarıkaya',
+      desc: 'Background, education, engineering focus, and CV of Nehir Sarıkaya.',
+      kicker: '03 / About',
+      heading: 'About',
+      bioLabel: 'Background',
+      bioTodo: '[TODO: 2–3 direct sentences about my degree, engineering focus, and what I am currently building or seeking.]',
+      eduLabel: 'Education',
+      eduTodo: '[TODO: University · Major · Expected Graduation Year]',
+      focusLabel: 'Technical Focus',
+      focusTodo: '[TODO: Primary languages, systems, embedded/software areas]',
+      cvLabel: 'Curriculum Vitae',
+      cvTodo: '[TODO: Place public/cv.pdf here so recruiters can download the PDF directly.]',
+      contactLabel: 'Contact',
+      contactTodo: '[TODO: Email, GitHub, and LinkedIn links]',
+    };
+---
+<BaseLayout title={copy.title} description={copy.desc} lang={lang} activeNav="about">
+  <section class="page-head">
+    <span class="label">{copy.kicker}</span>
+    <h1>{copy.heading}</h1>
+  </section>
+
+  <section class="about-grid">
+    <div class="about-row">
+      <div class="about-key label">{copy.bioLabel}</div>
+      <div class="about-val prose"><p><span class="todo">{copy.bioTodo}</span></p></div>
+    </div>
+    <div class="about-row">
+      <div class="about-key label">{copy.eduLabel}</div>
+      <div class="about-val prose"><p><span class="todo">{copy.eduTodo}</span></p></div>
+    </div>
+    <div class="about-row">
+      <div class="about-key label">{copy.focusLabel}</div>
+      <div class="about-val prose"><p><span class="todo">{copy.focusTodo}</span></p></div>
+    </div>
+    <div class="about-row" id="cv">
+      <div class="about-key label">{copy.cvLabel}</div>
+      <div class="about-val prose"><p><span class="todo">{copy.cvTodo}</span></p></div>
+    </div>
+    <div class="about-row">
+      <div class="about-key label">{copy.contactLabel}</div>
+      <div class="about-val prose"><p><span class="todo">{copy.contactTodo}</span></p></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: 2.5rem 0 1.75rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .page-head h1 {
+    margin: 0.45rem 0 0;
+  }
+
+  .about-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .about-row:last-child {
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .about-key {
+    grid-column: span 4;
+  }
+
+  .about-val {
+    grid-column: span 8;
+  }
+
+  .about-val p {
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .about-key,
+    .about-val {
+      grid-column: span 12;
+    }
+  }
+</style>

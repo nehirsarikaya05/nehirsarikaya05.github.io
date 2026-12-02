@@ -1,0 +1,148 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocalePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const projects = (await getCollection('projects', ({ data }) => data.locale === lang))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const copy = lang === 'tr'
+  ? {
+      title: 'Projeler — Nehir Sarıkaya',
+      desc: 'Nehir Sarıkaya projeleri ve vaka çalışmaları.',
+      kicker: '01 / Proje Dizini',
+      heading: 'Projeler',
+      intro: 'Seçili mühendislik çalışmaları ve vaka analizleri.',
+      read: 'Vaka çalışmasını oku →',
+      pending: '[TODO: Vaka çalışması eklenecek]',
+    }
+  : {
+      title: 'Projects — Nehir Sarıkaya',
+      desc: 'Engineering projects and case studies by Nehir Sarıkaya.',
+      kicker: '01 / Project Index',
+      heading: 'Projects',
+      intro: 'Selected engineering work and case studies.',
+      read: 'Read case study →',
+      pending: '[TODO: Case study pending]',
+    };
+---
+<BaseLayout title={copy.title} description={copy.desc} lang={lang} activeNav="projects">
+  <section class="page-head">
+    <span class="label">{copy.kicker}</span>
+    <h1>{copy.heading}</h1>
+    <p class="prose">{copy.intro}</p>
+  </section>
+
+  <section class="project-list" aria-label={copy.heading}>
+    {projects.map((proj) => (
+      <article class="project-item">
+        <div class="project-col-idx">
+          <span class="index-num">{String(proj.data.order).padStart(2, '0')}</span>
+          <span class="meta">{proj.data.context}</span>
+          <span class="meta"><span class="todo">{proj.data.year}</span></span>
+        </div>
+        <div class="project-col-body">
+          <h2>
+            {proj.data.hasDetail ? (
+              <a href={getLocalePath(lang, `/projects/${proj.data.slugKey}/`)}>
+                <span class="todo">{proj.data.title}</span>
+              </a>
+            ) : (
+              <span class="todo">{proj.data.title}</span>
+            )}
+          </h2>
+          <p class="prose"><span class="todo">{proj.data.problem}</span></p>
+          <p class="meta"><span class="todo">{proj.data.role} · {proj.data.stack}</span></p>
+        </div>
+        <div class="project-col-link">
+          {proj.data.hasDetail ? (
+            <a class="case-link" href={getLocalePath(lang, `/projects/${proj.data.slugKey}/`)}>{copy.read}</a>
+          ) : (
+            <span class="meta">{copy.pending}</span>
+          )}
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: 2.5rem 0 2rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .page-head h1 {
+    margin: 0.45rem 0 0.75rem;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--fg-muted);
+  }
+
+  .project-item {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+
+  .project-item:last-child {
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .project-col-idx {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .project-col-body {
+    grid-column: span 6;
+  }
+
+  .project-col-body h2 {
+    margin: 0 0 0.6rem;
+  }
+
+  .project-col-body h2 a {
+    text-decoration: none;
+  }
+
+  .project-col-body h2 a:hover {
+    color: var(--accent);
+  }
+
+  .project-col-body p {
+    margin: 0 0 0.6rem;
+  }
+
+  .project-col-link {
+    grid-column: span 3;
+    text-align: right;
+  }
+
+  .case-link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  @media (max-width: 820px) {
+    .project-col-idx,
+    .project-col-body,
+    .project-col-link {
+      grid-column: span 12;
+      text-align: left;
+    }
+  }
+</style>
