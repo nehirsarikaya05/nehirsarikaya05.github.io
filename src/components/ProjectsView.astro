@@ -13,22 +13,22 @@ const projects = (await getCollection('projects', ({ data }) => data.locale === 
 
 const copy = lang === 'tr'
   ? {
-      title: 'Projeler — Nehir Sarıkaya',
-      desc: 'Nehir Sarıkaya projeleri ve vaka çalışmaları.',
-      kicker: '01 / Proje Dizini',
-      heading: 'Projeler',
-      intro: 'Seçili mühendislik çalışmaları ve vaka analizleri.',
-      read: 'Vaka çalışmasını oku →',
-      pending: '[TODO: Vaka çalışması eklenecek]',
+      title: 'Projeler ve Katılımlar — Nehir Sarıkaya',
+      desc: 'Nehir Sarıkaya mühendislik projeleri ve katılımları.',
+      kicker: '01 / Proje ve Katılım Dizini',
+      heading: 'Projeler ve Katılımlar',
+      intro: 'Mühendislik çalışmaları ve katılım kayıtları.',
+      read: 'Görüntüle →',
+      pending: 'Detay mevcut değil',
     }
   : {
-      title: 'Projects — Nehir Sarıkaya',
-      desc: 'Engineering projects and case studies by Nehir Sarıkaya.',
-      kicker: '01 / Project Index',
-      heading: 'Projects',
-      intro: 'Selected engineering work and case studies.',
-      read: 'Read case study →',
-      pending: '[TODO: Case study pending]',
+      title: 'Projects and Participations — Nehir Sarıkaya',
+      desc: 'Engineering projects and participations by Nehir Sarıkaya.',
+      kicker: '01 / Project and Participation Index',
+      heading: 'Projects and Participations',
+      intro: 'Selected engineering work and participation records.',
+      read: 'View →',
+      pending: 'No detail available',
     };
 ---
 <BaseLayout title={copy.title} description={copy.desc} lang={lang} activeNav="projects">
@@ -44,20 +44,20 @@ const copy = lang === 'tr'
         <div class="project-col-idx">
           <span class="index-num">{String(proj.data.order).padStart(2, '0')}</span>
           <span class="meta">{proj.data.context}</span>
-          <span class="meta"><span class="todo">{proj.data.year}</span></span>
+          <span class="meta">{proj.data.year}</span>
         </div>
         <div class="project-col-body">
           <h2>
             {proj.data.hasDetail ? (
               <a href={getLocalePath(lang, `/projects/${proj.data.slugKey}/`)}>
-                <span class="todo">{proj.data.title}</span>
+                {proj.data.title}
               </a>
             ) : (
-              <span class="todo">{proj.data.title}</span>
+              proj.data.title
             )}
           </h2>
-          <p class="prose"><span class="todo">{proj.data.problem}</span></p>
-          <p class="meta"><span class="todo">{proj.data.role} · {proj.data.stack}</span></p>
+          <p class="prose">{proj.data.problem}</p>
+          <p class="meta">{proj.data.role} · {proj.data.stack}</p>
         </div>
         <div class="project-col-link">
           {proj.data.hasDetail ? (

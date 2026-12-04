@@ -4,40 +4,22 @@ slugKey: teknofest-finalist
 order: 1
 isLead: true
 hasDetail: true
-title: "[TODO: TEKNOFEST finalist proje başlığı]"
-context: "TEKNOFEST Finalisti"
-role: "[TODO: projedeki spesifik rolüm / alt sistemim]"
-stack: "[TODO: diller, çatılar veya donanım]"
-year: "[TODO: YYYY]"
-problem: "[TODO: Ekibin çözmesi gereken temel teknik problemi ve kısıtları anlatan 1–2 net cümle.]"
-built: "[TODO: Doğrudan benim tasarlayıp kodladığım modülü, veri hattını veya entegrasyonu anlatan 1–2 cümle.]"
-result: "[TODO: TEKNOFEST finalist derecesi, gecikme, doğruluk veya saha test metriği]"
-repoUrl: "#todo-repo"
-reportUrl: "#todo-report"
+title: "DENEYİM"
+context: "TEKNOFEST Finalisti - Sudo Make Chip TEAM"
+role: "RTL & ASIC Tasarımı"
+stack: "Verilog/System Verilog, Openlane/Librelane"
+year: "2026"
+problem: "Ocak-Eylül 2026 tarihleri arasında, TEKNOFEST Çip Tasarımı Yarışması'nın Mikrodenetleyici kategorisinde Sudo Make Chip ekibiyle çalıştım. LibreLane kullanarak uçtan uca RTL'den GDSII'ye akışını yönettim; STA, DRC, LVS, yerleşim, zamanlama kısıtları ve tasarım yapılandırmaları üzerinde çalıştım. DRC, Anten ve LVS kontrollerinde sıfır ihlal ile temiz sign-off yaptım ve teknik raporlara katkı verdim. Ekibimiz Türkiye 9.su oldu."
+built: "Daha önceki ekibin çalışmasının üzerine, üniversitemde kurulacak yeni bir ekip ile 2027 TEKNOFEST'inde aynı kategoride yarışmayı planlıyorum."
+result: "sky130A (130 nm) PDK üzerinde 68 RTL dosyasıyla CV32E40P tabanlı bir SoC uyguladım; 35 MHz hedeflediğim tasarım 53.302 hücre ve 8,85 mm² çip alanına sahip. 46 KB toplam 38 SRAM makrosunu entegre edip çip alanının %94,62'sini kullandım. 80 adımlı RTL-to-GDSII akışını sıfır DRC, LVS, Anten ve GDS XOR ihlaliyle tamamladım. 9 PVT köşesinde 85,4 mW güç ve 1,28 mV en kötü IR düşümü ölçtüm. Buffering, resizing ve ECO optimizasyonlarıyla Setup WNS -29,89 ns'den -22,94 ns'e, Hold WNS -5,60 ns'den -4,97 ns'e iyileşti."
+verificationUrl: "https://drdogrulama.sanayi.gov.tr/tr/verify/00535391913009/"
+gallery:
+  - src: "/images/projects/teknofest/B.png"
+    alt: "TEKNOFEST Çip Tasarımı projesine genel bakış"
+  - src: "/images/projects/teknofest/A.png"
+    alt: "TEKNOFEST projesi sonucu"
+  - src: "/images/projects/teknofest/C.png"
+    alt: "TEKNOFEST projesi donanım veya tasarım görünümü"
+  - src: "/images/projects/teknofest/D.png"
+    alt: "TEKNOFEST projesi doğrulama belgesi"
 ---
-
-## Problem
-
-[TODO: TEKNOFEST yarışma kategorisindeki somut mühendislik problemini ve kısıtları (işlem gücü, gerçek zamanlı gecikme sınırı, sensör gürültüsü veya puanlama kriterleri) özetleyin.]
-
-## Rolüm
-
-[TODO: Sistemin hangi parçasını uçtan uca üstlendiğimi, takım içi iş bölümüyle birlikte açıkça belirtin.]
-
-## Ne İnşa Ettim
-
-[TODO: Mimari kararları, yapılan ödünleşimleri ve uygulama ayrıntılarını anlatın.]
-
-- **Mimari / Veri Hattı:** [TODO: temel bileşenler ve akış]
-- **Doğrulama / Test:** [TODO: yarışma öncesi uç durumların nasıl test edildiği]
-- **Ödünleşimler:** [TODO: elenen alternatifler ve gerekçeleri]
-
-## Sonuç ve Kanıtlar
-
-[TODO: Ön değerlendirme raporu, laboratuvar/tezgah testleri veya final jüri koşularından elde edilen ölçülebilir sonuçları (doğruluk, gecikme, ağırlık/güç bütçesi veya sıralama) yazın.]
-
-## Bağlantılar
-
-- Kaynak kodu deposu: [TODO: GitHub bağlantısı]
-- Teknik tasarım raporu: [TODO: PDF bağlantısı]
-- Yarışma kategorisi: [TODO: TEKNOFEST kategorisi ve yılı]

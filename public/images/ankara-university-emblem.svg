@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <circle cx="128" cy="128" r="122" fill="#fff" stroke="#d1ae55" stroke-width="7"/>
+  <circle cx="128" cy="128" r="112" fill="#fff" stroke="#253a91" stroke-width="3"/>
+  <path id="topArc" d="M 32 128 A 96 96 0 0 1 224 128" fill="none"/>
+  <text fill="#253a91" font-family="Georgia, serif" font-size="21" font-weight="700" letter-spacing="3">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">ANKARA ÜNİVERSİTESİ</textPath>
+  </text>
+  <circle cx="128" cy="128" r="87" fill="#fff" stroke="#253a91" stroke-width="14"/>
+  <path d="M48 128c13-19 27-15 40 0 12 14 23 14 36 0 10-11 20-11 31 0 13 13 25 13 53-1" fill="none" stroke="#253a91" stroke-width="9" stroke-linecap="round"/>
+  <path d="M74 128c4-39 10-61 15-61 8 0 11 48 15 48 5 0 7-25 15-25 9 0 10 25 18 25 5 0 7-28 16-28 9 0 9 41 29 41" fill="none" stroke="#d6ba6a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 211v-29c-20-5-32-15-38-30 24 11 50 14 76 0-6 15-18 25-38 30v29z" fill="#253a91"/>
+  <circle cx="128" cy="128" r="122" fill="none" stroke="#d1ae55" stroke-width="7"/>
+</svg>

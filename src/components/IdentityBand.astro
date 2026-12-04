@@ -11,15 +11,16 @@ const copy = uiCopy[lang].home;
 <section class="identity-band" aria-label={lang === 'tr' ? 'Tanıtım' : 'Introduction'}>
   <div class="identity-meta">
     <span class="label">{copy.profileLabel}</span>
-    <span class="meta"><span class="todo">{copy.roleTodo}</span></span>
-    <span class="meta"><span class="todo">{copy.locationTodo}</span></span>
-    <a class="email-link" href="mailto:todo@example.com">
-      <span class="todo">{copy.emailTodo}</span>
+    <span class="meta">{copy.roleText}</span>
+    <span class="meta">{copy.locationText}</span>
+    <a class="email-link" href={`mailto:${copy.emailText}`}>
+      {copy.emailText}
     </a>
   </div>
   <div class="identity-statement">
     <h1>
-      <span class="todo">{copy.introTodo}</span>
+      <span>{copy.introText}</span>
+      <img class="embedded-icon" src="/images/EMBEDDED.jpeg" alt="" aria-hidden="true" />
     </h1>
   </div>
 </section>
@@ -53,7 +54,20 @@ const copy = uiCopy[lang].home;
   }
 
   .identity-statement h1 {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.55rem;
     margin: 0;
+  }
+
+  .embedded-icon {
+    width: 2.17em;
+    height: 2.17em;
+    flex: 0 0 2.17em;
+    display: block;
+    object-fit: cover;
+    border-radius: 0.18em;
   }
 
   @media (max-width: 820px) {

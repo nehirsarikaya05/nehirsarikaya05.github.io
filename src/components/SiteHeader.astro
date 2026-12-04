@@ -3,7 +3,7 @@ import { getLocalePath, uiCopy, type Locale } from '../i18n/ui';
 
 interface Props {
   lang: Locale;
-  activeNav: 'index' | 'projects' | 'writing' | 'about';
+  activeNav: 'index' | 'projects' | 'about';
   altHref: string;
 }
 
@@ -19,13 +19,9 @@ const copy = uiCopy[lang];
     <a href={getLocalePath(lang, '/projects/')} aria-current={activeNav === 'projects' ? 'page' : undefined}>
       {copy.nav.projects}
     </a>
-    <a href={getLocalePath(lang, '/writing/')} aria-current={activeNav === 'writing' ? 'page' : undefined}>
-      {copy.nav.writing}
-    </a>
     <a href={getLocalePath(lang, '/about/')} aria-current={activeNav === 'about' ? 'page' : undefined}>
       {copy.nav.about}
     </a>
-    <a href={`${getLocalePath(lang, '/about/')}#cv`}>{copy.nav.cv}</a>
     <a href={altHref} lang={lang === 'tr' ? 'en' : 'tr'} hreflang={lang === 'tr' ? 'en' : 'tr'}>
       {copy.nav.alt}
     </a>

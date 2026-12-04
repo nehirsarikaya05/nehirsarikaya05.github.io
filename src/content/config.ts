@@ -16,22 +16,13 @@ const projects = defineCollection({
     problem: z.string(),
     built: z.string(),
     result: z.string(),
-    repoUrl: z.string().optional(),
     demoUrl: z.string().optional(),
-    reportUrl: z.string().optional(),
+    verificationUrl: z.string().optional(),
+    gallery: z.array(z.object({
+      src: z.string(),
+      alt: z.string(),
+    })).optional(),
   }),
 });
 
-const writing = defineCollection({
-  type: 'content',
-  schema: z.object({
-    locale: z.enum(['en', 'tr']),
-    slugKey: z.string(),
-    date: z.string(),
-    title: z.string(),
-    summary: z.string(),
-    published: z.boolean().default(true),
-  }),
-});
-
-export const collections = { projects, writing };
+export const collections = { projects };
