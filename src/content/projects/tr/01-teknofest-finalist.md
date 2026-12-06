@@ -4,7 +4,7 @@ slugKey: teknofest-finalist
 order: 1
 isLead: true
 hasDetail: true
-title: "DENEYİM"
+title: "TEKNOFEST 2026 Yarışma Sürecim"
 context: "TEKNOFEST Finalisti - Sudo Make Chip TEAM"
 role: "RTL & ASIC Tasarımı"
 stack: "Verilog/System Verilog, Openlane/Librelane"

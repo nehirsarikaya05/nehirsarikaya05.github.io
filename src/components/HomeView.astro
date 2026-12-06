@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IdentityBand from './IdentityBand.astro';
 import LeadProjectBlock from './LeadProjectBlock.astro';
+import SocialIcon from './SocialIcon.astro';
 import { getLocalePath, uiCopy, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -15,11 +16,10 @@ const copy = uiCopy[lang].home;
 const allProjects = (await getCollection('projects', ({ data }) => data.locale === lang))
   .sort((a, b) => a.data.order - b.data.order);
 const leadProject = allProjects.find((p) => p.data.isLead) ?? allProjects[0];
-const otherProjects = allProjects.filter((p) => p.id !== leadProject.id).slice(0, 2);
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={lang} activeNav="index">
   <IdentityBand lang={lang} />
-  <LeadProjectBlock lang={lang} lead={leadProject} others={otherProjects} />
+  <LeadProjectBlock lang={lang} lead={leadProject} />
 
   <section class="lower-split" aria-label={lang === 'tr' ? 'Belge ve Bağlantılar' : 'Documents and Links'}>
     <div class="links-col">
@@ -36,12 +36,12 @@ const otherProjects = allProjects.filter((p) => p.id !== leadProject.id).slice(0
           <a href={getLocalePath(lang, '/about/')}>{getLocalePath(lang, '/about/')} →</a>
         </li>
         <li>
-          <span>LinkedIn</span>
+          <span class="link-with-icon"><SocialIcon name="linkedin" /> <span>LinkedIn</span></span>
           <a href="https://www.linkedin.com/in/nehir-sar%C4%B1kaya2005" target="_blank" rel="noopener noreferrer">/in/nehir-sar%C4%B1kaya2005 →</a>
         </li>
         <li>
-          <span>GitHub</span>
-          <a href="https://github.com/nehirsarikaya05">@nehirsarikaya05 →</a>
+          <span class="link-with-icon"><SocialIcon name="github" /> <span>GitHub</span></span>
+          <a href="https://github.com/nehirsarikaya05" target="_blank" rel="noopener noreferrer">@nehirsarikaya05 →</a>
         </li>
         <li>
           <span>{lang === 'tr' ? 'English' : 'Türkçe'}</span>
@@ -93,5 +93,11 @@ const otherProjects = allProjects.filter((p) => p.id !== leadProject.id).slice(0
 
   .index-links li a {
     font-size: 0.9375rem;
+  }
+
+  .link-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 </style>

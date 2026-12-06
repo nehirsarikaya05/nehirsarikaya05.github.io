@@ -1,5 +1,6 @@
 ---
 import { uiCopy, type Locale } from '../i18n/ui';
+import SocialIcon from './SocialIcon.astro';
 
 interface Props {
   lang: Locale;
@@ -12,7 +13,14 @@ const copy = uiCopy[lang];
 <footer class="site-footer">
   <span>{copy.footer.note}</span>
   <div class="footer-links">
-    <a href="https://github.com/nehirsarikaya05">GitHub</a>
+    <a class="footer-social-link" href="https://github.com/nehirsarikaya05" target="_blank" rel="noopener noreferrer">
+      <SocialIcon name="github" size={14} />
+      <span>GitHub</span>
+    </a>
+    <a class="footer-social-link" href="https://www.linkedin.com/in/nehir-sar%C4%B1kaya2005" target="_blank" rel="noopener noreferrer">
+      <SocialIcon name="linkedin" size={14} />
+      <span>LinkedIn</span>
+    </a>
     <a href={altHref} lang={lang === 'tr' ? 'en' : 'tr'} hreflang={lang === 'tr' ? 'en' : 'tr'}>
       {copy.footer.altLabel}
     </a>
@@ -36,6 +44,13 @@ const copy = uiCopy[lang];
   .footer-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 1.25rem;
+  }
+
+  .footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
   }
 </style>

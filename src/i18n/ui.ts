@@ -25,7 +25,7 @@ export const uiCopy = {
       alt: 'TR',
     },
     home: {
-      title: 'Nehir Sarıkaya — Computer Engineering Student',
+      title: 'Nehir Sarıkaya | Comp. Eng.',
       description: 'Computer engineering student at Ankara University with an electrical engineering minor. Projects and participations.',
       profileLabel: 'Profile',
       roleText: 'Computer Engineering Major | Electrical & Electronics Engineering Minor',
@@ -62,7 +62,7 @@ export const uiCopy = {
       alt: 'EN',
     },
     home: {
-      title: 'Nehir Sarıkaya — Bilgisayar Mühendisliği Öğrencisi',
+      title: 'Nehir Sarıkaya | Bilg. Müh.',
       description: 'Ankara Üniversitesi Bilgisayar Mühendisliği öğrencisi, Elektrik-Elektronik Mühendisliği yandal. Projeler ve katılımlar.',
       profileLabel: 'Profil',
       roleText: 'Bilgisayar Mühendisliği (İngilizce) | Elektrik-Elektronik Mühendisliği Yandalı',

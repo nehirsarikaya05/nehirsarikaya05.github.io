@@ -1,26 +1,27 @@
 /* Design tokens, color palette, and typography */
 
 @font-face {
-  font-family: "Newsreader Fallback";
+  font-family: "Playfair Display Fallback";
   src: local("Georgia"), local("Times New Roman");
-  size-adjust: 102%;
-  ascent-override: 72.06%;
-  descent-override: 25.98%;
+  size-adjust: 106%;
+  ascent-override: 102.08%;
+  descent-override: 23.68%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Inconsolata Fallback";
-  src: local("Courier New"), local("DejaVu Sans Mono");
-  size-adjust: 100%;
-  ascent-override: 102.5%;
-  descent-override: 27.5%;
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Helvetica Neue"), local("Arial"), local("DejaVu Sans");
+  size-adjust: 104%;
+  ascent-override: 99.81%;
+  descent-override: 21.35%;
   line-gap-override: 0%;
 }
 
 :root {
-  --font-text: 'Newsreader Variable', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
-  --font-meta: 'Inconsolata', 'Inconsolata Fallback', ui-monospace, monospace;
+  --font-heading: 'Playfair Display Variable', 'Playfair Display Fallback', Georgia, 'Times New Roman', serif;
+  --font-text: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-meta: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Palette — light default */
   --bg: #F5F4F0;
@@ -59,23 +60,23 @@ html {
 body {
   margin: 0;
   font-family: var(--font-text);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   background-color: var(--bg);
   color: var(--fg);
 }
 
 h1, h2, h3 {
-  font-family: var(--font-text);
+  font-family: var(--font-heading);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.15;
   text-transform: none;
   margin-top: 0;
 }
 
 h1 {
-  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-size: clamp(1.5625rem, 2.5vw, 2.125rem);
 }
 
 h2 {
@@ -88,9 +89,9 @@ h3 {
 
 .meta, .label, .index-num {
   font-family: var(--font-meta);
-  font-size: 1.035rem;
+  font-size: 0.9375rem;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   text-transform: none;
   font-variant-numeric: tabular-nums;
 }
@@ -185,15 +186,15 @@ a:hover {
 }
 
 .prose code {
-  font-family: var(--font-meta);
-  font-size: 1.173em;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
   background: var(--surface-subtle);
   padding: 0.1em 0.3em;
 }
 
 .prose pre {
-  font-family: var(--font-meta);
-  font-size: 1.2075rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9375rem;
   line-height: 1.5;
   padding: 1rem 1.25rem;
   border: 1px solid var(--rule);

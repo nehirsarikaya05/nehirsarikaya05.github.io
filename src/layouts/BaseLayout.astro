@@ -1,8 +1,8 @@
 ---
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/newsreader/wght-italic.css';
-import '@fontsource/inconsolata/400.css';
-import '@fontsource/inconsolata/500.css';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
 import '../styles/tokens.css';
 
 import SiteHeader from '../components/SiteHeader.astro';
@@ -33,6 +33,16 @@ const trPath = lang === 'tr' ? currentPath : (altPath ?? getAltHref(currentPath,
 const canonicalUrl = new URL(currentPath, site).toString();
 const enUrl = new URL(enPath, site).toString();
 const trUrl = new URL(trPath, site).toString();
+const isHome = currentPath === '/' || currentPath === '/tr/' || currentPath === '/tr';
+const websiteSchema = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Nehir Sarıkaya',
+      alternateName: lang === 'tr' ? 'Nehir Sarıkaya | Bilg. Müh.' : 'Nehir Sarıkaya | Comp. Eng.',
+      url: site.toString(),
+    })
+  : null;
 ---
 <!DOCTYPE html>
 <html lang={lang} data-theme="light">
@@ -41,11 +51,16 @@ const trUrl = new URL(trPath, site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="application-name" content="Nehir Sarıkaya" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="tr" href={trUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
 
+    <meta property="og:site_name" content="Nehir Sarıkaya" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -53,6 +68,7 @@ const trUrl = new URL(trPath, site).toString();
     <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'tr' ? 'en_US' : 'tr_TR'} />
     <meta name="twitter:card" content="summary" />
+    {websiteSchema && <script type="application/ld+json" set:html={websiteSchema} />}
 
     <script is:inline>
       (function () {

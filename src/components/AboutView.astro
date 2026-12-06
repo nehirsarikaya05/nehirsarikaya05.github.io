@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialIcon from './SocialIcon.astro';
 import type { Locale } from '../i18n/ui';
 
 interface Props {
@@ -18,9 +19,9 @@ const copy = lang === 'tr'
         {
           label: 'Hakkımda',
           paragraphs: [
-            'Matematiksel örüntüleri ve sistemlerin arkasındaki temel mantığı keşfetmeyi severim. Bu ilgim bilgisayar mühendisliğinde veri yapıları ve algoritmalardaki kesin mantık zincirlerine, fizik ve elektronikte ise sürekli fonksiyonlar ve matematiksel analize dayanıyor. İki yaklaşımı birlikte görmek için Elektrik-Elektronik Mühendisliği yan dalını yapıyorum.',
-            'Bir konuyu, ispatlarını sayfalarca kendim yazarak öğrenmeyi alışkanlık edindim. Bu çalışmanın büyük kısmı projelerde doğrudan karşıma çıkmıyor, ama sistemleri ilk ilkelerden kurma becerimi bu şekillendiriyor. Bilgisayar mühendisliğini 3,55/4,00 ortalamayla sürdürüyorum ve akademik yönde ilerlemeyi planlıyorum.',
-            'Mühendislik tarafında ise zor bir problemi alıp çalışan bir sistem hâline getirmeyi seviyorum; TEKNOFEST çalışmam bunun en somut örneği.',
+            'Matematiksel örüntüleri ve sistemlerin arkasındaki temel mantığı keşfetmeyi severim. Bu ilgim bilgisayar mühendisliğinde veri yapıları ve algoritmalardaki kesin mantık zincirlerine, fizik ve elektronikte ise sürekli fonksiyonlar ve matematiksel analize karşılık geliyor. İki yaklaşımı birlikte görmek için Elektrik-Elektronik Mühendisliği yan dalını yapıyorum.',
+            'Bir konuyu, ispatlarını sayfalarca kendim yazarak öğrenmeyi alışkanlık edindim. Bu çalışmanın büyük kısmı proje geliştirme süreçlerinde doğrudan karşıma çıkmıyor ama sistemleri ilk ilkelerinden geliştirme becerimi bu şekilde geliştiriyorum. Bilgisayar mühendisliğini 3,55/4,00 ortalamayla sürdürüyorum ve akademik yönde ilerlemeyi planlıyorum.',
+            'Mühendislik tarafında ise zor bir problemi alıp çalışan bir sistem hâline getirmeyi seviyorum, günlerce uğraşıp bir sistemi ayağa kaldırma sürecini TEKNOFEST\'te ilk elden deneyimledim.',
           ],
         },
         {
@@ -31,7 +32,7 @@ const copy = lang === 'tr'
             'Haziran 2025\'te yeniden üniversite sınavına girerek Ankara Üniversitesi Bilgisayar Mühendisliği (İngilizce) programında eğitimime başladım.',
             'Eylül 2026 itibarıyla Elektrik-Elektronik Mühendisliği yandal programına başladım.',
             '2023 Millî Savunma Üniversitesi (MSÜ) sınavında yaklaşık 610 bin aday arasından 1.300\'üncü oldum. 2023 ve 2025 Yükseköğretim Kurumları Sınavı\'nda (YKS) ise her iki yılda da yaklaşık 2,5 milyon aday arasında sayısal alanda ilk 15.000 içerisinde yer aldım.',
-            '2026/2 Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı\'nda (ALES) sayısal puan türünde 90 puan aldım. Sözel puan türünde ise yaklaşık 128 bin aday arasından Türkiye 91\'inci oldum.',
+            '2026/2 Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı\'nda (ALES) sayısal puan türünde 90 puan aldım. Sözel puan türünde ise yaklaşık 128 bin aday arasından Türkiye 91\'incisi oldum.',
             'Üniversite 2. sınıftayım.',
           ],
         },
@@ -53,8 +54,8 @@ const copy = lang === 'tr'
           label: 'Bağlantılar',
           paragraphs: [],
           links: [
-            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nehir-sar%C4%B1kaya2005' },
-            { label: 'GitHub', href: 'https://github.com/nehirsarikaya05' },
+            { label: 'LinkedIn', icon: 'linkedin' as const, href: 'https://www.linkedin.com/in/nehir-sar%C4%B1kaya2005' },
+            { label: 'GitHub', icon: 'github' as const, href: 'https://github.com/nehirsarikaya05' },
           ],
         },
       ],
@@ -103,8 +104,8 @@ const copy = lang === 'tr'
           label: 'Links',
           paragraphs: [],
           links: [
-            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nehir-sar%C4%B1kaya2005' },
-            { label: 'GitHub', href: 'https://github.com/nehirsarikaya05' },
+            { label: 'LinkedIn', icon: 'linkedin' as const, href: 'https://www.linkedin.com/in/nehir-sar%C4%B1kaya2005' },
+            { label: 'GitHub', icon: 'github' as const, href: 'https://github.com/nehirsarikaya05' },
           ],
         },
       ],
@@ -130,7 +131,13 @@ const copy = lang === 'tr'
           {'links' in section && section.links && (
             <ul class="link-list">
               {section.links.map((link) => (
-                <li><span>{link.label}:</span>{' '}<a href={link.href} target="_blank" rel="noopener noreferrer">{link.href}</a></li>
+                <li>
+                  <span class="link-label-with-icon">
+                    {'icon' in link && link.icon && <SocialIcon name={link.icon} />}
+                    <span>{link.label}:</span>
+                  </span>{' '}
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">{link.href}</a>
+                </li>
               ))}
             </ul>
           )}
@@ -216,6 +223,12 @@ const copy = lang === 'tr'
 
   .link-list a {
     overflow-wrap: anywhere;
+  }
+
+  .link-label-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   @media (max-width: 820px) {
